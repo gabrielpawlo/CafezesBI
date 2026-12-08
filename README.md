@@ -29,6 +29,8 @@ CafezesBI/
     ├── README.md
     ├── etapa-2-diagrama-er.png
     └── etapa-3-modelo-logico.md
+└── implementacao/ (implementação/resolução do problema: etapas 4 e 5)
+    ├── README.md
 ```
  
 | Pasta | Conteúdo |
