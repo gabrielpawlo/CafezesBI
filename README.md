@@ -10,9 +10,9 @@ Departamento de Computação e Sistemas
  
 | Nome completo | Matrícula |
 |---|---|
-| Fernanda Bergami | `[preencher]` |
+| Fernanda Bergami | 25.1.8108 |
 | Gabriel Pawlowski | 25.1.8123 |
-| Wendel Salgado | `[preencher]` |
+| Wendel Salgado | 25.1.8131 |
  
 ## Tecnologias
  
