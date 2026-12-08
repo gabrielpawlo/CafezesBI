@@ -36,6 +36,4 @@ CafezesBI/
 | Pasta | Conteúdo |
 |---|---|
 | [`conceitual`](conceitual) | Etapa 1 (problema e requisitos), Etapa 2 (diagrama ER) e Etapa 3 (modelo lógico) |
- 
-As próximas etapas (scripts SQL, código-fonte da aplicação e vídeo de apresentação) serão adicionadas em novas pastas.
- 
+| [`implementacao`](https://github.com/gabrielpawlo/CafezesBI/tree/main/implementacao) | Etapa  ... |
