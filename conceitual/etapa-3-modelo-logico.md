@@ -138,7 +138,7 @@ Regras usadas:
 
 ## 4. Regras de negócio
 
-Regras que o banco não impõe só com chaves e `CHECK`, e que serão implementadas com *trigger* ou transação:
+Regras que o banco não impõe só com chaves e `CHECK`:
 
 - Participação mínima 1 nos relacionamentos N:N: uma venda precisa ter ao menos um item, e um pedido precisa ter ao menos um produto e um fornecedor. A aplicação cria o cabeçalho e os itens na mesma transação.
 - Não permitir venda de produto sem estoque suficiente (`qntd` maior que `qntd_estoque`).
