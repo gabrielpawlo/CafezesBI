@@ -1,6 +1,6 @@
 # CafezesBI – Banco de dados (Etapa 4)
 
-Scripts SQL que criam e povoam o banco de dados do sistema, para **PostgreSQL** (testados no PostgreSQL 16).
+Scripts SQL que criam e povoam o banco de dados do sistema, para **PostgreSQL** (testados no PostgreSQL 19).
 
 ## Arquivos
 
@@ -11,25 +11,11 @@ Scripts SQL que criam e povoam o banco de dados do sistema, para **PostgreSQL** 
 
 ## Como executar
 
-1. Criar o banco de dados (no pgAdmin, ou pelo terminal):
+```
+ESCREVER COMO USUARIO PODE FAZER A CRIACAO E POVOAMENTO DO BD NA SUA MAQUINA LOCALMENTE
 
-   ```
-   createdb -U postgres cafezesbi
-   ```
+```
 
-2. Criar as tabelas e depois povoar, nessa ordem:
-
-   ```
-   psql -U postgres -d cafezesbi -f criar_tabelas.sql
-   psql -U postgres -d cafezesbi -f povoar.sql
-   ```
-
-   Também funciona abrir cada arquivo na ferramenta de consulta do pgAdmin e executar.
-
-Observações:
-
-- Execute o `povoar.sql` **inteiro, de uma vez**. As tabelas de ligação usam códigos gerados pelas colunas `SERIAL`, que dependem da ordem dos `INSERT`.
-- Rodar `criar_tabelas.sql` de novo **apaga todos os dados** e recria as tabelas. As mensagens `NOTICE` sobre `drop cascades` são normais.
 
 ## Dados de exemplo
 
@@ -68,14 +54,6 @@ JOIN FUNCIONARIO f ON f.id = v.id_funcionario
 JOIN VENDA_CONTEM_PRODUTO i ON i.codigo_venda = v.codigo_venda
 GROUP BY v.codigo_venda, c.pnome, f.pnome
 ORDER BY v.codigo_venda;
-```
-
-## Gerar um backup da base
-
-Depois de criar e povoar, para gerar um arquivo com a base completa:
-
-```
-pg_dump -U postgres --no-owner -f cafezesbi_backup.sql cafezesbi
 ```
 
 Para restaurar em outro banco vazio:
