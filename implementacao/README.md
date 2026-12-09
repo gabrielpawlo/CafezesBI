@@ -6,8 +6,8 @@ Scripts SQL que criam e povoam o banco de dados do sistema, para **PostgreSQL** 
 
 | Arquivo | O que faz |
 |---|---|
-| [`criar_tabelas.sql`](criar_tabelas.sql) | Apaga (se existirem) e cria as 9 tabelas, com chaves primárias, estrangeiras e restrições (`CHECK`, `UNIQUE`, `NOT NULL`) |
-| [`povoar.sql`](povoar.sql) | Insere os dados de exemplo (fictícios) em todas as tabelas |
+| [`etapa-4-criar_tabelas.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-criar_tabelas.sql) | Apaga (se existirem) e cria as 9 tabelas, com chaves primárias, estrangeiras e restrições (`CHECK`, `UNIQUE`, `NOT NULL`) |
+| [`etapa-4-povoar.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-povoar.sql) | Insere os dados de exemplo (fictícios) em todas as tabelas |
 
 ## Como executar
 
