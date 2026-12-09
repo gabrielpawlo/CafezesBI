@@ -7,7 +7,8 @@ Scripts SQL que criam e povoam o banco de dados do sistema, para **PostgreSQL** 
 | Arquivo | O que faz |
 |---|---|
 | [`etapa-4-criar_tabelas.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-criar_tabelas.sql) | Apaga (se existirem) e cria as 9 tabelas, com chaves primárias, estrangeiras e restrições (`CHECK`, `UNIQUE`, `NOT NULL`) |
-| [`etapa-4-povoar.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-povoar.sql) | Insere os dados de exemplo (fictícios) em todas as tabelas |
+| [`etapa-4-povoar.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-povoar.sql) | Insere os dados de exemplo em todas as tabelas |
+| [`etapa-4-criar_e_povoar.sql`](https://github.com/gabrielpawlo/CafezesBI/blob/main/implementacao/etapa-4-povoar.sql) | Cria e insere os dados direto (junção de todos scripts) |
 
 ## Como executar
 
@@ -54,10 +55,4 @@ JOIN FUNCIONARIO f ON f.id = v.id_funcionario
 JOIN VENDA_CONTEM_PRODUTO i ON i.codigo_venda = v.codigo_venda
 GROUP BY v.codigo_venda, c.pnome, f.pnome
 ORDER BY v.codigo_venda;
-```
-
-Para restaurar em outro banco vazio:
-
-```
-psql -U postgres -d cafezesbi_novo -f cafezesbi_backup.sql
 ```
