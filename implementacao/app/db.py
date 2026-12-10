@@ -5,7 +5,6 @@ e comandos são SQL escrito à mão (sem ORM), como exige o enunciado.
 """
 import os
 from contextlib import contextmanager
-
 import psycopg2
 import psycopg2.extras
 from dotenv import load_dotenv
@@ -14,16 +13,18 @@ load_dotenv()
 
 
 def _conectar():
-    url = os.getenv("postgresql://neondb_owner:npg_zpYMiNnv3ak1@ep-frosty-brook-b6ugl9kp-pooler.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
+    url = os.getenv("postgresql://neondb_owner:npg_zpYMiNnv3ak1@ep-frosty-brook-b6ugl9kp-pooler.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require")  # produção (Neon) ou .env local
     if url:
         return psycopg2.connect(url)
-    return psycopg2.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        port=os.getenv("DB_PORT", "5432"),
-        dbname=os.getenv("DB_NAME", "cafezesbi"),
-        user=os.getenv("DB_USER", "postgres"),
-        password=os.getenv("DB_PASSWORD", "postgres"),
-    )
+    if os.getenv("DB_HOST"):  # alternativa: PostgreSQL instalado na sua máquina
+        return psycopg2.connect(
+            host=os.getenv("DB_HOST"),
+            port=os.getenv("DB_PORT", "5432"),
+            dbname=os.getenv("DB_NAME", "cafezesbi"),
+            user=os.getenv("DB_USER", "postgres"),
+            password=os.getenv("DB_PASSWORD", "postgres"),
+        )
+    raise RuntimeError("Banco não configurado: defina DATABASE_URL no .env (local) ou nas variáveis do Render.")
 
 
 @contextmanager
