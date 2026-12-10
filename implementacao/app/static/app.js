@@ -1,4 +1,4 @@
-/* CafezesBI - frontend (JavaScript puro). Fala com o backend Flask via fetch("/api/...") */
+/* CafezesBI - frontend (JavaScript puro)*/
 const $ = (s) => document.querySelector(s);
 const brl = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const data = (s) => (s ? String(s).slice(0, 10).split("-").reverse().join("/") : "—");
