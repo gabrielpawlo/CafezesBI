@@ -416,7 +416,9 @@ async function consultaSql() {
     }
   };
   $("#run").onclick = rodar;
-  $("#q").onkeydown = (e) => e.ctrlKey && e.key === "Enter" && rodar();
+  $("#q").onkeydown = (e) => {
+    if (e.ctrlKey && e.key === "Enter") rodar();
+  };
 }
 
 /* ---------- exclusão (com confirmação) e atalho "Pedir" ---------- */
