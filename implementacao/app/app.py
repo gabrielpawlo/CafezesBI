@@ -1,5 +1,6 @@
 """CafezesBI - backend (Flask + PostgreSQL, SQL puro, sem ORM)."""
 import re
+import os
 from decimal import Decimal
 from datetime import date
 
