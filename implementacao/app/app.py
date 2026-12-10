@@ -51,6 +51,8 @@ def _check(e):
 
 @app.errorhandler(psycopg2.OperationalError)
 def _conn(e):
+    usando = "DATABASE_URL" if os.getenv("DATABASE_URL") else "DB_* (localhost)"
+    app.logger.error("Falha de conexão (usando %s): %s", usando, e)
     return jsonify(erro="Não foi possível conectar ao banco de dados."), 503
 
 
