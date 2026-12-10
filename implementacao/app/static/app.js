@@ -1,4 +1,4 @@
-/* CafezesBI - frontend (JavaScript puro)*/
+/* CafezesBI - frontend (JavaScript puro).*/
 const $ = (s) => document.querySelector(s);
 const brl = (n) => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const data = (s) => (s ? String(s).slice(0, 10).split("-").reverse().join("/") : "—");
@@ -12,7 +12,11 @@ async function api(url, method = "GET", body) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.erro || "Erro inesperado.");
+  if (!r.ok) {
+    const err = new Error(j.erro || "Erro inesperado.");
+    err.dados = j; // o servidor pode pedir confirmação (ex.: consulta SQL que altera dados)
+    throw err;
+  }
   return j;
 }
 
@@ -397,20 +401,42 @@ async function fornecedores() {
 /* ---------- consulta SQL ---------- */
 async function consultaSql() {
   const exemplo = "SELECT nome, qntd_estoque, estoque_min\nFROM PRODUTO\nWHERE qntd_estoque < estoque_min;";
-  $("#view").innerHTML = `<div class="card"><label for="q">Digite um SELECT (somente leitura)</label>
+  $("#view").innerHTML = `<div class="card"><label for="q">Digite um comando SQL. SELECT executa direto; INSERT, UPDATE, DELETE e comandos que alteram a estrutura pedem confirmação.</label>
     <textarea id="q" spellcheck="false">${exemplo}</textarea>
     <div class="foot" style="justify-content:flex-start"><button class="btn" id="run">Executar</button></div>
     <div class="err" id="qerr"></div></div><div id="res"></div>`;
+
+  const mostrar = (r) => {
+    if (!r.colunas.length) {
+      $("#res").innerHTML = `<div class="card"><p><b>${esc(r.mensagem)}</b>${r.afetadas >= 0 ? ` &middot; ${r.afetadas} linha(s) afetada(s)` : ""}</p></div>`;
+      return;
+    }
+    $("#res").innerHTML = `<div class="card">${tabela(
+      r.colunas.map((c, i) => ({ h: esc(c), f: (l) => esc(l[i]) })),
+      r.linhas,
+      "A consulta não retornou linhas."
+    )}<p class="empty">${r.linhas.length} linha(s)${r.truncado ? " (limitado a 500)" : ""}</p></div>`;
+  };
+
   const rodar = async () => {
     $("#qerr").textContent = "";
+    const sql = $("#q").value;
     try {
-      const r = await api("/api/sql", "POST", { sql: $("#q").value });
-      $("#res").innerHTML = `<div class="card">${tabela(
-        r.colunas.map((c, i) => ({ h: esc(c), f: (l) => esc(l[i]) })),
-        r.linhas,
-        "A consulta não retornou linhas."
-      )}<p class="empty">${r.linhas.length} linha(s)${r.truncado ? " (limitado a 500)" : ""}</p></div>`;
+      mostrar(await api("/api/sql", "POST", { sql }));
     } catch (e) {
+      if (e.dados && e.dados.confirmar) {
+        // comando que altera dados/estrutura: só executa se o usuário confirmar
+        abrirForm(
+          "Confirmar execução",
+          `<p>${esc(e.dados.erro)} Deseja executar mesmo assim?</p>
+           <pre style="white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:6px;max-height:160px;overflow:auto">${esc(sql)}</pre>`,
+          async () => {
+            mostrar(await api("/api/sql", "POST", { sql, confirmado: true }));
+          },
+          "Executar mesmo assim"
+        );
+        return;
+      }
       $("#qerr").textContent = e.message;
       $("#res").innerHTML = "";
     }
