@@ -1,8 +1,5 @@
 """Conexão com o PostgreSQL.
-
-Aqui o psycopg2 é usado SOMENTE como driver de conexão: todas as consultas
-e comandos são SQL escrito à mão (sem ORM), como exige o enunciado.
-"""
+Aqui o psycopg2 é usado SOMENTE como driver de conexão"""
 import os
 from contextlib import contextmanager
 
@@ -25,7 +22,6 @@ def _conectar():
 
 @contextmanager
 def cursor(dict_rows=True):
-    """Abre uma transação: commit se tudo der certo, rollback se der erro."""
     conn = _conectar()
     try:
         factory = psycopg2.extras.RealDictCursor if dict_rows else None
