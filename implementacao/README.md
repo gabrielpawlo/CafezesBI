@@ -157,7 +157,6 @@ implementacao/
     ├── db.py
     ├── requirements.txt
     ├── .env.example
-    ├── DEPLOY.md
     └── static/
         ├── index.html
         ├── style.css
@@ -182,8 +181,6 @@ cd CafezesBI/implementacao
 ```
 
 ### 2. Criar e povoar o banco de dados
-
-Escolha uma das opções abaixo.
 
 **Opção A – PostgreSQL instalado na máquina**
 
