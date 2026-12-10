@@ -1,4 +1,4 @@
-"""CafezesBI - backend (Flask + PostgreSQL, SQL puro, sem ORM)."""
+"""CafezesBI - backend (Flask + PostgreSQL, SQL puro)"""
 import re
 from decimal import Decimal
 from datetime import date
@@ -103,7 +103,7 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
-# ------------------------------------------------------------------ painel
+# ------------------------------------------------------------------ painel CONTEM A MANIPULACAO DO BD EM SQL PURO
 @app.get("/api/painel")
 def painel():
     with cursor() as cur:
